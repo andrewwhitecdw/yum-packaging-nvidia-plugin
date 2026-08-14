@@ -173,9 +173,8 @@ done
 echo
 
 # Copy RPMs
-found=$(find "$topdir/RPMS" -mindepth 2 -maxdepth 2 -type f -name "*plugin*.rpm" 2>/dev/null)
-for rpm in $found; do
+while IFS= read -r -d '' rpm; do
     echo "-> $(basename "$rpm")"
     mkdir -p "$OUTPUT"
     rsync -a "$rpm" "$OUTPUT"
-done
+done < <(find "$topdir/RPMS" -mindepth 2 -maxdepth 2 -type f -name "*plugin*.rpm" -print0 2>/dev/null)
