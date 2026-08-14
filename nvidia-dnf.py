@@ -30,11 +30,9 @@ def ver_cmp_pkgs(sack, po1, po2):
     return sack.evr_cmp(str(po1.epoch) + ':' + str(po1.version) + '-' + str(po1.release),
                         str(po2.epoch) + ':' + str(po2.version) + '-' + str(po2.release));
 
-def revive_msg(var, msg, val = ''):
+def revive_msg(var, msg):
     if var is not None:
         print(msg)
-
-    return val
 
 
 class NvidiaPlugin(dnf.Plugin):
