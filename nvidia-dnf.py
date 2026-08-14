@@ -20,7 +20,10 @@ def is_kmod_pkg(pkg):
     return pkg.name.startswith(KMOD_PKG_PREFIX) and 'dkms' not in pkg.name
 
 def remove_release_dist(release):
-    return release[0:release.rfind('.')]
+    idx = release.rfind('.')
+    if idx == -1:
+        return release
+    return release[0:idx]
 
 def evr_key(po, sack):
     func = cmp_to_key(sack.evr_cmp)
