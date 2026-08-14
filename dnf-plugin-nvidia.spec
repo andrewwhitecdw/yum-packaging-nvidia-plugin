@@ -15,7 +15,7 @@ Requires:   python3-dnf
 When using precompiled kernel modules, this DNF plugin prevents kernel changes
 if there is no matching precompiled kernel module package available.
 
-It also also removes kernel module packages of outdated driver versions from
+It also removes kernel module packages of outdated driver versions from
 the system.
 
 %install
