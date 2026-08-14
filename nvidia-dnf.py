@@ -153,7 +153,7 @@ class NvidiaPlugin(dnf.Plugin):
                 # We are removing a driver package, through an
                 # actual remove or an upgrade. Remove all
                 # kmod packages belonging to it as well.
-                installed_kmods = sack.query().installed().filter(version = pkg.version)
+                installed_kmods = self.base.sack.query().installed().filter(version = pkg.version)
 
                 # The above query only selects by version since we don't know
                 # the exact name of the kmod package. Look here for them by prefix
